@@ -1,0 +1,14 @@
+/* Hatena Bookmark: what dark.css alone gets wrong */
+@media screen {
+  /* Thumbnails are background images, not img elements */
+  html:not([data-site-dark="off"]) [style*="background-image"]:empty,
+  /* The top bar is dark to begin with, but the menus that open from it are white */
+  html:not([data-site-dark="off"]) :is(#global-header, #global-header .header-window) {
+    filter: invert(1) hue-rotate(180deg) !important;
+  }
+
+  /* The top bar is already back to its original colors, and so are the icons in it */
+  html:not([data-site-dark="off"]) #global-header img:not(.header-window img) {
+    filter: none !important;
+  }
+}

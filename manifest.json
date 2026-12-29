@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Site Dark",
+  "version": "1.0.0",
+  "description": "選んだサイトを暗い配色で表示する。ツールバーのアイコンで切り替える",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["https://b.hatena.ne.jp/*", "https://*.kibe.la/*"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "action": { "default_title": "このサイトを暗い配色にする" },
+  "background": { "service_worker": "background.js", "type": "module" }
+}
