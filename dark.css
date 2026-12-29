@@ -1,0 +1,21 @@
+/* Inverts the whole page instead of naming each site's own classes, so it works on any site and survives markup changes.
+   background.js adds this file only to the sites that are on, before the first paint, so pages do not flash white on load.
+   It also marks a page that was already open when its site was turned off.
+   Limited to screen so that printing keeps the original colors. */
+@media screen {
+  html:not([data-site-dark="off"]) {
+    background-color: #fff !important;
+    filter: invert(0.9) hue-rotate(180deg) !important;
+  }
+
+  /* Chrome draws modal dialogs and popovers above the page, where the filter on html does not reach */
+  html:not([data-site-dark="off"]) :is(dialog:modal, :popover-open) {
+    filter: invert(0.9) hue-rotate(180deg) !important;
+  }
+
+  /* Invert media once more so that photos and screenshots keep their colors.
+     The filter on html does not reach a full-screen element either, so media in it is left alone. */
+  html:not([data-site-dark="off"]) :is(img, video, iframe):not(:fullscreen, :fullscreen *) {
+    filter: invert(1) hue-rotate(180deg) !important;
+  }
+}
